@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Gourmet Delights</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-cover bg-center"
+      style="background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1920&q=80');">
+
+    <div class="flex items-center justify-center min-h-screen bg-black bg-opacity-60">
+        <div class="bg-white shadow-lg rounded-2xl p-8 w-full max-w-md text-center">
+
+            <!-- Heading -->
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">🍽️ Gourmet Delights</h1>
+            <p class="text-gray-600 mb-6">Admin Login</p>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages() %}
+            {% if messages %}
+            <div class="bg-red-100 text-red-700 p-2 mb-3 rounded">
+                {{ messages[0] }}
+            </div>
+            {% endif %}
+            {% endwith %}
+
+            <!-- Login Form -->
+            <form method="POST" action="/login" class="space-y-4">
+                <input type="text" name="username" placeholder="Enter Username"
+                       class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-400" required>
+                <input type="password" name="password" placeholder="Enter Password"
+                       class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-400" required>
+
+                <button type="submit"
+                        class="w-full bg-indigo-600 text-white py-2 rounded-lg shadow hover:bg-indigo-800 transition duration-300">
+                        Login
+                </button>
+            </form>
+
+            <div class="mt-4">
+                <a href="/" class="text-indigo-600 hover:underline">← Back to Menu</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
